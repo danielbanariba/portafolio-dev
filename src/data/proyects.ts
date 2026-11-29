@@ -1,5 +1,14 @@
 export const projects = [
   {
+    title: "Mallas UNAH — Mapas interactivos de los planes de estudio",
+    imageUrl: "/project/mallas-unah/tarjeta.jpg",
+    description:
+      "Sitio con el plan de estudios de 89 carreras de la UNAH como mapa interactivo. El estudiante marca lo que aprobó y ve qué puede matricular, qué desbloquea cada clase y cuál es su cadena de requisitos más larga. Un marcador lee el historial académico del Portal Estudiantil dentro del navegador, llena las optativas por campo y propone posibles equivalencias entre carreras, sin cuentas ni contraseñas. Los datos salen de los folletos PDF oficiales, con un lector propio en Python que reporta lo dudoso en vez de adivinarlo.",
+    technologies: ["Python", "PyMuPDF", "SQLite", "JavaScript", "SVG", "Caddy", "Cloudflare Tunnel"],
+    documentacionUrl: "/mallas-unah",
+    projectUrl: "https://mallas.danielbanariba.com",
+  },
+  {
     title: "Esperando Las Lluvias — Videoclip animado en producción",
     imageUrl: "/project/esperando-las-lluvias/tarjeta.jpg",
     description:
