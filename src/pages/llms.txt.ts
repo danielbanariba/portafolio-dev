@@ -22,6 +22,7 @@ export const GET: APIRoute = () => {
   // mapa cada proyecto enlazaba al índice, y un índice cuyos enlaces apuntan a
   // sí mismo no es un índice.
   const PAGES: Record<string, string> = {
+    "Portafolio de Artes Visuales — Quince salas que se abren con la carrera": "/artes-visuales",
     "Mallas UNAH — Mapas interactivos de los planes de estudio": "/mallas-unah",
     "Esperando Las Lluvias — Videoclip animado en producción": "/esperando-las-lluvias",
     "Brutal Ink — Tienda de camisetas con pedidos por WhatsApp": "/brutal-ink",
