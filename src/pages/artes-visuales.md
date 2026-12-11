@@ -1,7 +1,7 @@
 ---
 layout: "/src/layouts/MarkdownLayout.astro"
 title: Portafolio de Artes Visuales — Quince salas que se abren con la carrera
-description: El portafolio de la licenciatura en Artes Visuales de la UNAH, organizado en 15 salas, una por disciplina del plan de estudios. Cada sala está cerrada hasta que tenga obra terminada, y la portada es una galería blanca que se transforma en el mundo de cada disciplina.
+description: El portafolio de la licenciatura en Artes Visuales de la UNAH, organizado en 15 salas, una por disciplina del plan de estudios. Cada sala está cerrada hasta que tenga obra terminada, y la portada es una galería blanca que, al pasar el mouse o al bajar, recorre el mundo de cada disciplina, con una entrada animada propia de cada una.
 ---
 
 **Portafolio de Artes Visuales** es el registro de los proyectos que voy a hacer en la licenciatura en Artes Visuales de la UNAH, organizado como se organiza un portafolio de proyectos de sistemas. Tiene 15 salas, una por cada disciplina del plan de estudios. Cada sala está cerrada con candado hasta que tenga obra terminada de sus clases. La sección de encargos está abierta desde ya, para clientes de cualquier rubro.
@@ -49,9 +49,45 @@ La portada es una galería blanca. Al pasar el mouse por una sala, o al llegar a
 
 Las otras ocho salas siguen la misma idea. La imagen de referencia de cada sala también se procesa en el lenguaje de su disciplina: tramada en Ilustración y cómic, en relieve en Escultura, proyectada sobre una pared en Instalaciones.
 
-En el teléfono no hay mouse, así que manda la sala que queda en el centro de la pantalla mientras bajas. Si el visitante pidió menos movimiento, el cambio es inmediato y sin animación. Sin JavaScript, el índice sigue funcionando como lista de enlaces y cada sala muestra su estilo en su propia página.
+En el teléfono la portada no cabe entera en la pantalla, así que no se queda fija: manda la sala que queda en el centro de la pantalla mientras bajas, también con su entrada. Si el visitante pidió menos movimiento, no hay entradas, zoom ni deslizamiento, y el cambio es inmediato. Sin JavaScript, el índice sigue funcionando como lista de enlaces y cada sala muestra su estilo en su propia página.
 
 ![Seis salas por dentro en escritorio: Fotografía, Grabado e impresión, Arte en la red, Video arte, Textos y Proyecto final, cada una con su nombre, el aviso «Bloqueada», qué va a guardar, las clases que la abren y su imagen de referencia tratada en su propio estilo](/project/artes-visuales/salas.jpg)
+
+### Al bajar, la portada recorre las salas
+
+En una computadora o una tablet en horizontal, la portada se queda fija al bajar. El scroll pasa por las 15 salas en el orden del índice, unos dos movimientos de la rueda por sala, y la página entera toma el estilo de cada una. Mientras bajas, las cosas se mueven al ritmo de la rueda:
+
+- la imagen de la sala hace un zoom lento y se desplaza;
+- aparece el número de la sala («03 / 15»), con la letra y los colores de esa sala;
+- una barra se desliza por el índice de una fila a la siguiente, en vez de saltar.
+
+Después de la última sala, la página sigue a Encargos, en blanco. El mouse manda igual que antes: gana lo último que hizo el visitante, mover el mouse o bajar.
+
+<video autoplay muted loop playsinline preload="metadata" poster="/project/artes-visuales/recorrido.jpg" aria-label="La portada en una laptop mientras se baja: la página pasa de una sala a la siguiente, la imagen hace zoom, el número de la sala cambia y la barra del índice se desliza"><source src="/project/artes-visuales/recorrido.mp4" type="video/mp4">La portada recorriendo las salas al bajar.</video>
+
+### Cada sala entra a su manera
+
+Cada cambio de sala tiene una entrada tomada de su disciplina:
+
+- **Fotografía** se revela desde la oscuridad, como una copia en la bandeja bajo la luz roja.
+- **Dibujo** aparece con un rayado de lápiz en diagonal.
+- **Pintura** entra con una pincelada cargada, de borde irregular.
+- **Escultura** sale tallada del bloque, en cuatro golpes de cincel.
+- **Cerámica** se abre desde el centro, girando como en el torno.
+- **Ilustración y cómic** entra de golpe, como una viñeta, a través de la trama de puntos.
+- **Arte y cuerpo** se abre como una rendija del tamaño de un cuerpo.
+- **Grabado e impresión** se imprime en dos pasadas que terminan en registro.
+- **Arte digital** se arma en píxeles, celda por celda.
+- **Arte en la red** carga como un GIF entrelazado de los años 90.
+- **Instalaciones** se ilumina con un foco desde donde cae su luz.
+- **Video arte** se enciende como un televisor de tubo, desde una línea brillante.
+- **Arte 3D** gira como en una tornamesa.
+- **Textos** pasa la página.
+- **Proyecto final** enciende las luces de la galería, la noche de la inauguración.
+
+Ninguna dura más de 0,9 segundos ni parpadea más de tres veces por segundo, y todas terminan en la sala tal como se ve sin animación.
+
+![Doce salas detenidas a mitad de su entrada: Fotografía revelándose en la oscuridad, Dibujo con un rayado diagonal, Pintura con una pincelada de borde irregular, Escultura en cortes de cincel, Ilustración y cómic con la trama de puntos, Grabado e impresión en dos tintas, Arte digital en celdas de píxeles, Arte en la red cargando en franjas, Instalaciones bajo un foco, Video arte como una línea de televisor de tubo, Arte 3D girando en perspectiva y Textos pasando la página](/project/artes-visuales/entradas.jpg)
 
 ### En el teléfono
 
@@ -70,6 +106,8 @@ De ahí salió la idea de que cada disciplina tenga su propio estilo. Antes de d
 - se muestra el proceso, porque las herramientas y los bocetos dan credibilidad;
 - los encargos empiezan con una conversación sobre objetivos, plazos y presupuesto, y las tarifas no se publican.
 
+El recorrido con el scroll pasó por tres versiones. La primera agregaba quince pantallas debajo de la portada, una por sala; la descarté porque convertía la portada en un documento largo. La segunda dejaba la portada fija y solo cambiaba el estilo, pero pedía unos 60 movimientos de la rueda para llegar al final, y entre una sala y la siguiente no se movía nada. La versión final pide menos de la mitad de scroll y se mueve con él.
+
 Cada sala tiene su propia tipografía. Son 16 en total, todas con licencia SIL Open Font License, servidas desde el propio sitio y acreditadas en la página de créditos.
 
 ---
@@ -77,6 +115,9 @@ Cada sala tiene su propia tipografía. Son 16 en total, todas con licencia SIL O
 ## Cómo funciona por dentro
 
 - **Un atributo cambia el mundo.** La página entera cambia según el atributo `data-room` de la etiqueta `<html>`. Cada sala tiene una hoja de estilos propia, y todas sus reglas empiezan por su atributo, así que ninguna sala puede pintar a otra.
+- **Una transición por sala.** Cada cambio de sala es una View Transition del navegador. La hoja de estilos de cada sala anima su propia entrada, porque mientras dura la transición el atributo ya nombra a la sala que llega. Los filtros SVG no se dibujan sobre las capas de la transición, así que las entradas usan filtros y máscaras de CSS.
+- **Una sola regla decide qué sala se ve.** Una función sin DOM convierte la posición del scroll en una sala y en el avance dentro de esa sala, y decide entre scroll, mouse y teclado: gana lo último. Si el contenido se mueve bajo un cursor quieto, eso no cuenta como un movimiento del mouse.
+- **El movimiento no toca los filtros.** El zoom y el desplazamiento se aplican al marco de la imagen, no a las capas con filtro, para que el navegador no vuelva a calcular los filtros en cada cuadro.
 - **Filtros SVG para las imágenes.** Cada sala trae sus propios filtros: luz de seguridad roja, dos tintas que se superponen, posterizado con canales separados, el corrimiento de color del VHS y el tramado de un GIF de pocos colores.
 - **Un registro con pruebas.** Un solo archivo registra cada sala con su tratamiento y su tipografía. Una prueba falla si la hoja de estilos, el registro y las fuentes no coinciden, o si alguna hoja intenta cargar algo de otro dominio.
 - **Lo que llega al final de cada período.** Los trabajos se dejan en una carpeta por período, clase y proyecto, con una nota que trae los datos de la ficha. Las instrucciones para pasarlos al sitio están en el propio repositorio y cualquier herramienta de IA las puede seguir. Los archivos originales nunca entran a Git.
@@ -93,8 +134,9 @@ Cada sala tiene su propia tipografía. Son 16 en total, todas con licencia SIL O
 
 ## Cómo lo probé
 
-- **Pruebas con Vitest (36):**
+- **Pruebas con Vitest (72):**
   - la regla de las salas;
+  - la regla del scroll: qué sala toca, el avance dentro de cada sala y quién gana entre scroll, mouse y teclado;
   - los datos de las 15 salas y sus clases;
   - los identificadores de proyecto;
   - las rutas en los dos idiomas;
@@ -103,20 +145,25 @@ Cada sala tiene su propia tipografía. Son 16 en total, todas con licencia SIL O
 - **Revisión de tipos con `astro check`:** 0 errores. El sitio se construye completo, con 39 páginas.
 - **Revisión en el navegador:**
   - capturas de cada sala a 1440 px y a 390 px de ancho;
-  - un inspector en Chromium que mide el contraste y el tamaño de la letra en cada sala.
+  - un inspector en Chromium que mide el contraste y el tamaño de la letra en cada sala;
+  - un recorrido con la rueda del mouse que comprueba que pasan las 15 salas en orden y que ninguna entrada queda a medias;
+  - la portada fija medida en siete tamaños reales de ventana, de laptop a monitor grande y tablet, en las 15 salas y en los dos idiomas;
+  - fotogramas de cada entrada, congelada a mitad de camino, para revisarlas una por una.
 - **Después de publicar:** pruebo las páginas y las fuentes en el sitio publicado, a través de Cloudflare.
 
 Algunos problemas que encontré y corregí:
 
 - el nombre de la portada se cortaba en pantallas de unos 900 px de ancho;
 - en la sala de Grabado, aplicar el filtro de tinta a recuadros grandes con degradado dejaba barras opacas; la solución fue superponer círculos translúcidos;
-- las tipografías se sirven solo con los caracteres latinos y no traen la flecha (→), así que las flechas pasaron a ser SVG.
+- las tipografías se sirven solo con los caracteres latinos y no traen la flecha (→), así que las flechas pasaron a ser SVG;
+- la primera portada fija pedía 900 px o más de alto, pero una ventana real pierde entre 100 y 180 px en las barras del navegador, así que en una laptop nunca se fijaba. Ahora el índice reparte la altura disponible entre sus 15 filas, sin achicar la letra;
+- una máscara o un recorte en una transición necesita `mix-blend-mode: normal`, porque la mezcla por defecto suma las dos vistas hasta el blanco.
 
 ---
 
 ## Stack
 
-- **Sitio:** Astro con salida estática, TypeScript estricto y rutas en español e inglés. Los estilos de las salas son CSS con filtros SVG.
+- **Sitio:** Astro con salida estática, TypeScript estricto y rutas en español e inglés. Los estilos de las salas son CSS con filtros SVG, y sus entradas, View Transitions.
 - **Pruebas:** Vitest y `astro check`.
 - **Publicación:** Caddy detrás de un túnel de Cloudflare, como servicio de systemd en mi propia máquina. El script de publicación corre las pruebas, construye el sitio y reemplaza la copia publicada completa.
 

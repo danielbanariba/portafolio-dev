@@ -3,7 +3,7 @@ export const projects = [
     title: "Portafolio de Artes Visuales — Quince salas que se abren con la carrera",
     imageUrl: "/project/artes-visuales/tarjeta.jpg",
     description:
-      "Portafolio para la licenciatura en Artes Visuales de la UNAH, con 15 salas, una por disciplina del plan de estudios. Cada sala está cerrada con candado hasta que tenga obra terminada de sus clases; mientras tanto dice qué va a guardar, qué clases la abren y muestra una obra histórica acreditada. La portada es una galería blanca que, al pasar por una sala, se convierte en el mundo de esa disciplina: cuarto oscuro con luz roja en Fotografía, risografía en Grabado, VHS en Video arte. Los encargos están abiertos desde ya, en español e inglés.",
+      "Portafolio para la licenciatura en Artes Visuales de la UNAH, con 15 salas, una por disciplina del plan de estudios. Cada sala está cerrada con candado hasta que tenga obra terminada de sus clases; mientras tanto dice qué va a guardar, qué clases la abren y muestra una obra histórica acreditada. La portada es una galería blanca que, al pasar el mouse o al bajar, recorre el mundo de cada disciplina, y cada sala entra con su propia animación: Fotografía se revela bajo la luz roja, Grabado se imprime en dos tintas, Video arte se enciende como un televisor de tubo. Los encargos están abiertos desde ya, en español e inglés.",
     technologies: ["Astro", "TypeScript", "CSS", "SVG", "Vitest", "Caddy", "Cloudflare Tunnel"],
     documentacionUrl: "/artes-visuales",
     projectUrl: "https://arte.danielbanariba.com",
