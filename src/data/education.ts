@@ -10,9 +10,9 @@ export interface Education {
 
 export const educations: Education[] = [
   {
-    title: "Licenciatura en Matemáticas",
+    title: "Licenciatura en Artes Visuales",
     institution: "Universidad Nacional Autónoma de Honduras",
-    date: "2024 - Actualidad",
+    date: "2027 - Actualidad",
     logoUrl: "icon/education/unah.svg",
     // Carrera en curso: todavía no hay certificado que enlazar.
     certificateUrl: "",
