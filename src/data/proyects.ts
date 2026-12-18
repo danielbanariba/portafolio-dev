@@ -99,7 +99,7 @@ export const projects = [
   {
     title: "MCP Servers Suite — Fleet propio en producción",
     description:
-      "Fleet de 6 servidores MCP (Model Context Protocol) propios que permiten operar orquestación, bases de datos, archivos y despliegues desde un asistente de IA. Endurecido con validador SQL read-only, confirmación de dos pasos para mutaciones, optimización de tokens (~10-20x) y auditoría adversarial multiagente.",
+      "Fleet de 6 servidores MCP (Model Context Protocol) propios que permiten operar orquestación, bases de datos, archivos y despliegues desde un asistente de IA, con 304 consultas SQL parametrizadas. Endurecido con validador SQL read-only, confirmación de dos pasos para mutaciones, optimización de tokens (~10-20x) y auditoría adversarial multiagente.",
     technologies: ["Python", "MCP", "Dagster", "SQL Server", "Claude Code", "smbprotocol", "Dokploy"],
   },
   {

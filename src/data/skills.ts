@@ -92,6 +92,11 @@ export const skills: Skill[] = [
     category: "Infraestructura",
   },
   {
+    name: "HashiCorp Vault",
+    icon: "/icon/skills/hashicorp-vault.svg",
+    category: "Infraestructura",
+  },
+  {
     name: "GitHub Actions",
     icon: "/icon/skills/github-actions.svg",
     category: "Infraestructura",
@@ -123,6 +128,11 @@ export const skills: Skill[] = [
   {
     name: "Dagster",
     icon: "/icon/skills/dagster.svg",
+    category: "Datos/Analytics",
+  },
+  {
+    name: "dbt",
+    icon: "/icon/skills/dbt.svg",
     category: "Datos/Analytics",
   },
   {
