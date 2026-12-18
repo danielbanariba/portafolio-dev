@@ -26,7 +26,7 @@ export const experiences: Experience[] = [
         points: [
           "Reduje un 94% los falsos positivos del control de cumplimiento de la cartera de crédito, desarrollando el RPA que la evalúa contra listas restrictivas internacionales (OFAC, ONU, PEP) con matching difuso, sin perder un solo verdadero positivo. Entregado con ciclo SDD completo y TDD estricto, y validado y cerrado por el área de Cumplimiento.",
           "Convertí la operación de la infraestructura de producción —orquestación, consultas a bases de datos, archivos y despliegues— en algo que se maneja desde un asistente de IA, construyendo un fleet de 6 servidores MCP (Model Context Protocol) propios. Endurecidos con validador SQL read-only, confirmación de dos pasos para mutaciones, políticas de blast-radius y OAuth2; optimización de tokens (~10-20x) y auditoría adversarial multiagente.",
-          "Reduje un forecast mensual de demanda (~23,000 series) de ~18 horas a ~61 minutos en producción, paralelizando el loop por serie con ProcessPoolExecutor (poda de series muertas, output byte-idéntico y determinista) bajo TDD estricto y sin dependencias nuevas.",
+          "Reduje un forecast mensual de demanda (~23,000 series) de 13.9 horas (la corrida secuencial se cortaba contra el límite de 12 h) a ~61 minutos en producción, paralelizando el loop por serie con ProcessPoolExecutor (poda de series muertas, output byte-idéntico y determinista) bajo TDD estricto y sin dependencias nuevas.",
           "Puse en producción el monitor de precios de El Salvador, que meses antes se había descartado como inviable: mostré con datos que la cobertura real alcanzaba, construí un motor de homologación de productos entre catálogos (bloqueo por similitud de texto + scoring difuso) con TDD estricto, y entregué el tablero Power BI correspondiente.",
           "Descubrí una clase de defecto silencioso en los stored procedures de carga: cambios ya revisados y mergeados en el repositorio nunca llegaban a aplicarse en el motor de base de datos. Lo detecté con una auditoría forense sobre 128 procedimientos en producción y construí un detector de deriva de definición (Dagster) que corre en producción.",
           "Corregí en producción un defecto de stored procedure que multiplicaba por 100 un valor de impuesto en más de 1.2 millones de filas de precios, junto con una ventana de recarga que perdía registros tardíos; aplicado con snapshot previo y backfill reversible por lotes (SQL Server, T-SQL, Dagster).",
@@ -72,7 +72,6 @@ export const experiences: Experience[] = [
           "Telegram Bot",
           "SMB/CIFS",
           "Leptos",
-          "statsforecast",
           "Dokploy",
           "Data Quality",
         ],
