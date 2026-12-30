@@ -3,7 +3,7 @@ layout: "/src/layouts/MarkdownLayout.astro"
 title: Canal de YouTube Automatizado
 ---
 
-Este proyecto es un sistema end-to-end que automatiza por completo la operacion de un canal de YouTube de musica extrema underground. Desde el descubrimiento y descarga de musica libre de derechos, hasta el renderizado de videos 4K con estetica VHS, la subida programada a YouTube, y la gestion automatizada de playlists y disputas de copyright.
+Este proyecto es un sistema end-to-end que automatiza por completo la operacion de un canal de YouTube de musica extrema underground. Desde el descubrimiento y descarga de musica libre de derechos, hasta el renderizado de videos 4K con estetica VHS, la subida programada a YouTube, y la gestion automatizada de playlists y disputas de copyright. Ademas, los álbumes que ganan vistas reciben Shorts que salen a la vez en YouTube, Facebook y TikTok.
 
 El sistema esta compuesto por dos repositorios que trabajan en conjunto como un pipeline continuo:
 
@@ -102,6 +102,30 @@ Un servicio de systemd publica un álbum por vez, y no sube nada sin mi visto bu
 
 Mientras no apriete un botón, no sube ni renderiza otro álbum. Si el servicio se reinicia, las preguntas pendientes siguen ahí.
 
+### Shorts en YouTube, Facebook y TikTok
+
+Un segundo servicio convierte los álbumes que están ganando vistas en Shorts. No pregunta antes de publicar:
+
+1. Cada 3 horas anota las vistas de todos los videos del canal. Hasta 10 veces por día, con una hora entre uno y otro, elige el álbum que más vistas por hora ganó en las últimas 48 horas.
+2. Arma un video vertical de 45 segundos con el pasaje de más energía de uno de sus temas: el logo de la banda, la portada, el título del tema y barras de espectro. El final se funde con el comienzo para que el Short quede en bucle, y en los últimos segundos aparece "FULL ALBUM" con una flecha.
+3. Lo sube a YouTube y enseguida lo publica como Reel en la página del canal en Facebook y como video en TikTok. Esas dos van con Playwright, en un navegador con la sesión abierta: la API de TikTok solo publica videos privados desde una app sin auditar. Antes de publicar en Facebook, verifica que el navegador actúe como la página y no como mi perfil personal.
+4. Me avisa por Telegram con los enlaces y un botón **🗑 Borrar** que lo quita de las tres plataformas. Nada se borra sin que yo lo apriete.
+
+Lo más delicado es no publicar dos veces. Facebook no devuelve el id del Reel, así que el sistema lo busca por su descripción en la pestaña de Reels de la página. Si el servicio se corta a mitad de una publicación, al volver busca primero y publica solo si el Reel no está. Un Short que salió sin Reel, por ejemplo con la sesión de Facebook cerrada, lo recibe después: uno cada media hora, del más nuevo al más viejo.
+
+Facebook limita los enlaces que una página puede poner por mes en reels, publicaciones y comentarios (8, sin la suscripción Meta One). Pasado el límite, un cartel de Meta One tapa el botón **Publicar** y el Reel no sale. El sistema reconoce el cartel, publica ese mismo Reel en el momento sin el enlace y sigue sin enlaces hasta el día 1 del mes siguiente. No cuenta los enlaces: si Facebook cambia el número, se adapta solo.
+
+### Archivo de un canal anterior
+
+El canal vuelve a publicar, en 4K y con la misma estética, los videos del archivo de un canal anterior, y libera el disco a medida que salen:
+
+1. Para cada video, busca la portada del álbum en Deezer e iTunes, y busca el álbum en YouTube para ver si otro canal ya lo subió.
+2. Me pregunta por Telegram, hasta cinco a la vez, si la portada encontrada es la del video viejo, con la captura de la búsqueda en YouTube antes de cada pregunta. Los botones son **Es la misma**, **No es**, **Es la misma, censurar** y **Ya está en YouTube**.
+3. Con **Es la misma**, saca el audio del video viejo, arma el tracklist desde sus capítulos o su descripción, y el álbum entra a la cola de render antes que el resto. Con **censurar**, pasa antes por la censura de la portada.
+4. Cuando el video nuevo ya está subido y programado, la carpeta vieja pasa 24 horas a la papelera, con un botón para deshacerlo. **Ya está en YouTube** la manda a la papelera sin subirla.
+
+Las respuestas se preparan de a una, desde una fila guardada en disco: dos respuestas seguidas no se pisan, un reinicio no pierde ninguna y, si el disco del archivo se desconecta, la fila espera a que vuelva. Un álbum marcado para censurar nunca se renderiza sin pasar por la censura, aunque el servicio se reinicie a mitad de su preparación.
+
 ### Automatizacion de Copyright
 
 Cuando YouTube detecta contenido con copyright, el sistema automatiza las disputas y apelaciones usando Playwright:
@@ -131,7 +155,7 @@ Cuando YouTube detecta contenido con copyright, el sistema automatiza las disput
 | Audio           | mutagen, pydub, eyed3                                   |
 | Imagenes        | Pillow (sombras, tracklist overlays)                    |
 | YouTube API     | google-api-python-client, google-auth-oauthlib          |
-| Automatizacion  | Playwright (disputas/apelaciones de copyright)          |
+| Automatizacion  | Playwright (disputas de copyright, Facebook y TikTok)   |
 | IA              | ONNX Runtime (clasificador NSFW para portadas)          |
 | Publicación     | Telegram Bot API (botones de aprobación), systemd       |
 | Sistema         | psutil, ramdisk tmpfs (20 GB)                           |

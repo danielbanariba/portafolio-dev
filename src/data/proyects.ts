@@ -124,7 +124,7 @@ export const projects = [
     title: "Canal de YouTube Automatizado",
     imageUrl: "project/click-auto-editor.png",
     description:
-      "Pipeline que automatiza un canal de YouTube: scraping de música underground, renderizado 4K con efectos VHS, aprobación de cada video por Telegram y subida programada con gestión de playlists y copyright.",
+      "Pipeline que automatiza un canal de YouTube: scraping de música underground, renderizado 4K con efectos VHS, aprobación de cada video por Telegram, subida programada con gestión de playlists y copyright, y Shorts diarios que también salen como Reels de Facebook y en TikTok.",
     technologies: [
       "Python",
       "C++",
