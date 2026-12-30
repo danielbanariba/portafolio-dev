@@ -104,6 +104,8 @@ Mientras no apriete un botón, no sube ni renderiza otro álbum. Si el servicio 
 
 ### Shorts en YouTube, Facebook y TikTok
 
+![Shorts en YouTube, Facebook y TikTok](/project/canal-youtube-automatizado/shorts.svg)
+
 Un segundo servicio convierte los álbumes que están ganando vistas en Shorts. No pregunta antes de publicar:
 
 1. Cada 3 horas anota las vistas de todos los videos del canal. Hasta 10 veces por día, con una hora entre uno y otro, elige el álbum que más vistas por hora ganó en las últimas 48 horas.
@@ -116,6 +118,8 @@ Lo más delicado es no publicar dos veces. Facebook no devuelve el id del Reel, 
 Facebook limita los enlaces que una página puede poner por mes en reels, publicaciones y comentarios (8, sin la suscripción Meta One). Pasado el límite, un cartel de Meta One tapa el botón **Publicar** y el Reel no sale. El sistema reconoce el cartel, publica ese mismo Reel en el momento sin el enlace y sigue sin enlaces hasta el día 1 del mes siguiente. No cuenta los enlaces: si Facebook cambia el número, se adapta solo.
 
 ### Archivo de un canal anterior
+
+![Archivo de un canal anterior](/project/canal-youtube-automatizado/archivo.svg)
 
 El canal vuelve a publicar, en 4K y con la misma estética, los videos del archivo de un canal anterior, y libera el disco a medida que salen:
 
