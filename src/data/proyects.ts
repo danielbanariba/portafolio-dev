@@ -1,9 +1,9 @@
 export const projects = [
   {
     title: "Metal Archive",
-    imageUrl: "project/metal-archive.png",
+    imageUrl: "/project/metal-archive-2026.jpg",
     description:
-      "Catálogo de álbumes de metal sincronizado automáticamente desde YouTube. Migrado de Reflex a Astro: el sitio se genera estático desde SQLite y carga como HTML completo, con reproductor de YouTube y búsqueda. Páginas de banda y un microservicio FastAPI para los formularios.",
+      "Archivo de más de 800 álbumes y EP de metal underground, sincronizado dos veces por día desde YouTube. Sitio estático en Astro con interfaz de app de música: cualquier portada se reproduce al instante, con cola, shuffle y un reproductor que no se corta al navegar. El sync, el deploy al mergear y las alertas corren solos con systemd; los formularios van a una API FastAPI.",
     technologies: [
       "Astro",
       "Preact",
@@ -12,6 +12,7 @@ export const projects = [
       "FastAPI",
       "SQLite",
       "YouTube API",
+      "Vercel",
     ],
     documentacionUrl: "/metal-archive",
     githubUrl: "https://github.com/danielbanariba/links-bio",
