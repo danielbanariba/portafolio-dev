@@ -32,7 +32,6 @@ export const GET: APIRoute = () => {
     "Navidrome + Lidarr — Biblioteca musical autocompletable": "/navidrome-lidarr-bridge",
     "Metal Archive": "/metal-archive",
     "Canal de YouTube Automatizado": "/canal-youtube-automatizado",
-    "Sistema Contable": "/sistema-contable",
   };
   const projectList = projects
     .map((p) => {
