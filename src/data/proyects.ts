@@ -33,7 +33,6 @@ export const projects = [
       "Telegram Bot API",
     ],
     documentacionUrl: "/canal-youtube-automatizado",
-    githubUrl: "https://github.com/danielbanariba/click-auto-editor",
     projectUrl: "https://www.youtube.com/@danielbanariba",
   },
   {
