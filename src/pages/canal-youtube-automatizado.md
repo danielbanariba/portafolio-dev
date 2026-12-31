@@ -96,15 +96,16 @@ El corazon del renderizador es una cadena de **10+ kernels CUDA** que procesan c
 
 Un servicio de systemd publica un álbum por vez, y no sube nada sin mi visto bueno:
 
-1. Renderiza el próximo álbum de la biblioteca (álbumes y EP, el más nuevo primero). El video terminado espera en un SSD.
-2. Verifica el video: que tenga audio, que dure lo mismo que el álbum y que sea 4K.
-3. Me manda por Telegram una captura de la búsqueda del álbum en YouTube, para ver si ya está publicado, y un fotograma del video con tres botones: **Subir**, **Rechazar** y **Eliminar (ya está publicado)**.
-4. Con **Subir**, lo sube como privado y borra la carpeta. Una hora después de que YouTube lo procesa, revisa en YouTube Studio si tiene reclamos de copyright:
-   - Si tiene un reclamo, lo programa para dos años después.
-   - Si no tiene, activa la monetización en Studio y lo publica en el momento. Si otro video salió o está programado a menos de una hora, lo programa para una hora después de ese.
-   - Si la monetización falla, el video se publica igual y me llega un aviso con el link de Studio.
+1. Elige el próximo álbum alternando cuatro turnos: el más popular de la cola, el más nuevo de la biblioteca, una novedad de metal-tracker y una de los blogs centroamericanos.
+2. Antes de renderizar, me manda por Telegram la captura de su búsqueda en YouTube y la portada, con tres botones: **Renderizar y subir**, **Censurar** y **Eliminar (ya está publicado)**. Si el álbum todavía no está descargado, primero pregunta **Descargar** o **Saltar**. Con **Censurar**, un modelo local tapa con cajas negras lo que no puede mostrarse, y yo apruebo el resultado.
+3. Un modelo local revisa que la portada no muestre autolesión ni una foto explícita; si la muestra, me pregunta antes de seguir. Después renderiza el video y verifica que tenga audio, que dure lo que suman la intro y el álbum, y que sea 4K. Si algo falla, no sube nada y me vuelve a preguntar.
+4. Lo sube como privado, le pone la miniatura y borra la carpeta. Una hora después de que YouTube lo procesa, revisa en YouTube Studio si tiene reclamos de copyright:
+   - Si tiene un reclamo, lo programa para dos años después y me pregunta si lo impugno. Si el reclamo se libera, lo reprograma solo.
+   - Si no tiene, lo publica en el momento. Si otro video salió o está programado a menos de media hora, lo programa en el primer hueco libre.
+   - Si la página no deja claro si hay un reclamo, me pregunta en vez de adivinar.
+5. Después intenta configurar las miniaturas dinámicas en Studio. Cuando el video ya es público, un temporizador lo suma a las listas de su banda, género, país y año.
 
-Mientras no apriete un botón, no sube ni renderiza otro álbum. Si el servicio se reinicia, las preguntas pendientes siguen ahí.
+Mientras un álbum sube, el siguiente aprobado ya se renderiza, y en el modo lista apruebo varios de una vez. Si el servicio se reinicia, las preguntas pendientes siguen ahí.
 
 ### Shorts en YouTube, Facebook y TikTok
 
