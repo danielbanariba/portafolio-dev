@@ -144,7 +144,9 @@ Las respuestas se preparan de a una, desde una fila guardada en disco: dos respu
 
 ### Automatizacion de Copyright
 
-Cuando YouTube detecta contenido con copyright, el sistema automatiza las disputas y apelaciones usando Playwright:
+Los reclamos de copyright se impugnan, nunca se apelan. El servicio me manda por Telegram quién reclama, y Playwright envía la impugnación en YouTube Studio solo si aprieto **Impugnar**, porque es una declaración a mi nombre. Si el reclamante está en mi lista negra, solo puedo conservar o eliminar el video. Si YouTube pide verificar mi identidad, paso la verificación a mano en una ventana visible.
+
+Una vez al día revisa lo impugnado: si el reclamo se libera y el video no había salido, lo reprograma; si la impugnación termina y el reclamo sigue, me pregunta si lo conservo o lo elimino. Con `/mapear_canal` busco los reclamos de todo el canal y puedo impugnar los pendientes con un solo botón.
 
 ![Automatización de copyright](/project/canal-youtube-automatizado/automatizacion-copyright.svg)
 
