@@ -82,18 +82,18 @@ Toma los álbumes de las cuatro fuentes (audio + portada) y pregunta por Telegra
 
 ### Cadena de Efectos VHS (CUDA)
 
-El corazon del renderizador es una cadena de **10+ kernels CUDA** que procesan cada frame para lograr una estetica VHS autentica. Todos los efectos se controlan con un unico parametro `intensity` (0.0 - 1.0):
+El look VHS es un port a CUDA del efecto Arsenal VHS (de FilmCraft, con licencia MIT o Apache-2.0), que intercala en cada cuadro pasos de color y de daño de cinta. Se aplica solo al fondo: la portada, el logo y la lista de temas van encima, nítidos. Los ajustes y la semilla son fijos, así que el mismo cuadro sale siempre idéntico. Después de la intro, una transición VHS de 2 segundos da paso al álbum.
 
 ![Cadena de efectos VHS (CUDA)](/project/canal-youtube-automatizado/cadena-vhs.svg)
 
-**Detalles tecnicos del renderizador C++/CUDA:**
+**Detalles técnicos del renderizador C++/CUDA:**
 
-- Decodificacion con NVDEC (GPU)
-- Codificacion con NVENC: H.264, preset p1, CQ 20, 45 Mbps VBR, BT.709
-- Conversiones de color en espacio NTSC YIQ para autenticidad analogica
-- Double buffering (ping-pong) en memoria GPU para procesamiento eficiente
-- CUDA streams para ejecucion asincrona
-- NVIDIA Performance Primitives (NPP) para operaciones de imagen
+- Decodificación de la intro con NVDEC (GPU)
+- Codificación con NVENC: H.264, preset p1, CQ 26 con tope de 45 Mbps (unos 22 Mbps medidos)
+- Luma y croma filtradas por separado, con desenfoques gaussianos hechos en tres pasadas de caja (costo fijo por píxel)
+- Double buffering (ping-pong) en memoria GPU y codificación en un hilo aparte
+- CUDA streams para ejecución asíncrona
+- NVIDIA Performance Primitives (NPP) para el desenfoque del fondo y el escalado de la intro
 
 ### Pipeline de Subida a YouTube
 
@@ -167,23 +167,23 @@ Una vez al día revisa lo impugnado: si el reclamo se libera y el video no habí
 
 ### Click Auto Editor
 
-| Categoria       | Tecnologias                                             |
-| --------------- | ------------------------------------------------------- |
-| Lenguaje        | Python (orquestacion) + C++/CUDA (renderizado GPU)      |
-| Renderizado GPU | CUDA Toolkit (SM 8.6), NVDEC, NVENC, NPP, cuRAND        |
-| Video           | FFmpeg (libavcodec, libavformat, libavutil, libswscale) |
-| Audio           | mutagen, pydub, eyed3                                   |
-| Imagenes        | Pillow (sombras, tracklist overlays)                    |
-| YouTube API     | google-api-python-client, google-auth-oauthlib          |
-| Automatizacion  | Playwright (disputas de copyright, Facebook y TikTok)   |
-| IA              | ONNX Runtime (clasificador NSFW para portadas)          |
-| Publicación     | Telegram Bot API (botones de aprobación), systemd       |
-| Sistema         | psutil, ramdisk tmpfs (20 GB)                           |
+| Categoria       | Tecnologias                                                                      |
+| --------------- | -------------------------------------------------------------------------------- |
+| Lenguaje        | Python (orquestacion) + C++/CUDA (renderizado GPU)                               |
+| Renderizado GPU | CUDA Toolkit (SM 8.6), NVDEC, NVENC, NPP                                         |
+| Video           | FFmpeg (libavcodec, libavformat, libavutil, libswscale)                          |
+| Audio           | FFmpeg (mezcla AAC), mutagen, pydub                                              |
+| Imagenes        | Pillow (cuadro del video, miniaturas, sombras)                                   |
+| YouTube API     | google-api-python-client, google-auth-oauthlib                                   |
+| Automatizacion  | Playwright (YouTube Studio, disputas, Facebook y TikTok)                         |
+| IA              | Modelo de visión local en Ollama (revisión y censura de portadas), ONNX Runtime  |
+| Publicación     | Telegram Bot API (botones de aprobación), systemd                                |
+| Sistema         | psutil, ramdisk tmpfs (20 GB)                                                    |
 
 ### Requisitos de Hardware
 
-- **GPU**: NVIDIA con soporte NVENC/NVDEC (optimizado para RTX 3090 Ti)
+- **GPU**: NVIDIA con soporte NVENC/NVDEC (compilado para RTX 3090 Ti, SM 8.6)
 - **RAM**: 64 GB (20 GB para ramdisk tmpfs)
 - **CPU**: Intel i9-9900K o equivalente
-- **Almacenamiento**: disco externo para la biblioteca de música, NVMe para renderizar y un SSD donde los videos esperan la aprobación
+- **Almacenamiento**: disco externo para la biblioteca de música, un SSD SATA para los temporales que no entran en RAM y otro SSD donde los videos renderizados esperan la subida
 - **SO**: Linux (Arch/CachyOS)
