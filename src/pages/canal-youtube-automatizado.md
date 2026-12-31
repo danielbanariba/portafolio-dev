@@ -3,12 +3,16 @@ layout: "/src/layouts/MarkdownLayout.astro"
 title: Canal de YouTube Automatizado
 ---
 
-Este proyecto es un sistema end-to-end que automatiza por completo la operacion de un canal de YouTube de musica extrema underground. Desde el descubrimiento y descarga de musica libre de derechos, hasta el renderizado de videos 4K con estetica VHS, la subida programada a YouTube, y la gestion automatizada de playlists y disputas de copyright. Ademas, los álbumes que ganan vistas reciben Shorts que salen a la vez en YouTube, Facebook y TikTok.
+Este proyecto es un sistema end-to-end que opera un canal de YouTube de música extrema underground. Busca álbumes en cuatro fuentes y me pregunta por Telegram cuáles publicar. Desde ahí corre solo: renderiza el video en 4K con estética VHS, lo sube y lo programa, y gestiona las playlists y los reclamos de copyright. Además, los álbumes que ganan vistas reciben Shorts que salen a la vez en YouTube, Facebook y TikTok.
 
-El sistema esta compuesto por dos repositorios que trabajan en conjunto como un pipeline continuo:
+Los álbumes salen de cuatro fuentes:
 
-- **scrapper-deathgrind**: Descubre, filtra y descarga musica underground
-- **click-auto-editor**: Renderiza videos 4K con efectos VHS, sube a YouTube y gestiona el canal
+- **scrapper-deathgrind**: un repositorio propio que descubre, filtra y descarga música underground desde DeathGrind.club, y deja cada álbum en una carpeta de cola.
+- **metal-tracker**: lanzamientos de este año y del anterior en 320 kbps o FLAC. Las descargas de cada banda en ese sitio también deciden qué álbumes de la cola se ofrecen primero.
+- **Cinco blogs centroamericanos**, leídos desde sus feeds de Blogger.
+- **El archivo de un canal anterior**, cuyos videos vuelven en 4K.
+
+**click-auto-editor** hace el resto: elige el próximo álbum, pregunta, renderiza, sube y opera el canal.
 
 ## Arquitectura General del Pipeline
 
@@ -63,7 +67,7 @@ DeathGrind cobra **1 credito por cada album** del que se piden los links de desc
 
 ### Que hace
 
-Toma las carpetas de musica descargadas (audio + portada) y produce videos 4K con estetica VHS retro, los sube a YouTube con metadata auto-generada, gestiona playlists, y automatiza disputas de copyright.
+Toma los álbumes de las cuatro fuentes (audio + portada) y pregunta por Telegram cuáles publicar. Con los aprobados produce videos 4K con estética VHS retro, los sube a YouTube con metadata auto-generada, gestiona las playlists y prepara las disputas de copyright, que se envían al apretar un botón en Telegram.
 
 ### Pipeline de Renderizado
 
@@ -171,9 +175,3 @@ Cuando YouTube detecta contenido con copyright, el sistema automatiza las disput
 - **CPU**: Intel i9-9900K o equivalente
 - **Almacenamiento**: disco externo para la biblioteca de música, NVMe para renderizar y un SSD donde los videos esperan la aprobación
 - **SO**: Linux (Arch/CachyOS)
-
----
-
-## Flujo de Datos Completo
-
-![Flujo de datos completo](/project/canal-youtube-automatizado/flujo-datos.svg)
