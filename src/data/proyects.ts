@@ -1,5 +1,41 @@
 export const projects = [
   {
+    title: "Metal Archive",
+    imageUrl: "/project/metal-archive-2026.jpg",
+    description:
+      "Archivo de más de 800 álbumes y EP de metal underground, sincronizado dos veces por día desde YouTube. Sitio estático en Astro con interfaz de app de música: cualquier portada se reproduce al instante, con cola, shuffle y un reproductor que no se corta al navegar. El sync, el deploy al mergear y las alertas corren solos con systemd; los formularios van a una API FastAPI.",
+    technologies: [
+      "Astro",
+      "Preact",
+      "TypeScript",
+      "Python",
+      "FastAPI",
+      "SQLite",
+      "YouTube API",
+      "Vercel",
+    ],
+    documentacionUrl: "/metal-archive",
+    githubUrl: "https://github.com/danielbanariba/links-bio",
+    projectUrl: "https://danielbanariba.com/metal-archive",
+  },
+  {
+    title: "Canal de YouTube Automatizado",
+    imageUrl: "/project/canal-youtube-automatizado-2026.jpg",
+    description:
+      "Pipeline que automatiza un canal de YouTube: scraping de música underground, renderizado 4K con efectos VHS, aprobación de cada video por Telegram, subida programada con gestión de playlists y copyright, y Shorts diarios que también salen como Reels de Facebook y en TikTok.",
+    technologies: [
+      "Python",
+      "C++",
+      "CUDA",
+      "FFmpeg",
+      "Playwright",
+      "YouTube API",
+      "Telegram Bot API",
+    ],
+    documentacionUrl: "/canal-youtube-automatizado",
+    projectUrl: "https://www.youtube.com/@daniel_banariba",
+  },
+  {
     title: "Portafolio de Artes Visuales — Quince salas que se abren con la carrera",
     imageUrl: "/project/artes-visuales/tarjeta.jpg",
     description:
@@ -101,68 +137,5 @@ export const projects = [
     description:
       "Fleet de 6 servidores MCP (Model Context Protocol) propios que permiten operar orquestación, bases de datos, archivos y despliegues desde un asistente de IA, con 304 consultas SQL parametrizadas. Endurecido con validador SQL read-only, confirmación de dos pasos para mutaciones, optimización de tokens (~10-20x) y auditoría adversarial multiagente.",
     technologies: ["Python", "MCP", "Dagster", "SQL Server", "Claude Code", "smbprotocol", "Dokploy"],
-  },
-  {
-    title: "Metal Archive",
-    imageUrl: "project/metal-archive.png",
-    description:
-      "Catálogo de álbumes de metal sincronizado automáticamente desde YouTube. Migrado de Reflex a Astro: el sitio se genera estático desde SQLite y carga como HTML completo, con reproductor de YouTube y búsqueda. Páginas de banda y un microservicio FastAPI para los formularios.",
-    technologies: [
-      "Astro",
-      "Preact",
-      "TypeScript",
-      "Python",
-      "FastAPI",
-      "SQLite",
-      "YouTube API",
-    ],
-    documentacionUrl: "/metal-archive",
-    githubUrl: "https://github.com/danielbanariba/links-bio",
-    projectUrl: "https://danielbanariba.com/metal-archive",
-  },
-  {
-    title: "Canal de YouTube Automatizado",
-    imageUrl: "project/click-auto-editor.png",
-    description:
-      "Pipeline que automatiza un canal de YouTube: scraping de música underground, renderizado 4K con efectos VHS, aprobación de cada video por Telegram y subida programada con gestión de playlists y copyright.",
-    technologies: [
-      "Python",
-      "C++",
-      "CUDA",
-      "FFmpeg",
-      "Playwright",
-      "YouTube API",
-      "Telegram Bot API",
-    ],
-    documentacionUrl: "/canal-youtube-automatizado",
-    githubUrl: "https://github.com/danielbanariba/click-auto-editor",
-    projectUrl: "https://www.youtube.com/@danielbanariba",
-  },
-  {
-    title: "Sistema Contable",
-    imageUrl: "project/azure-app-service.png",
-    description:
-      "Infraestructura en Azure para un sistema contable. Incluye red virtual, base de datos SQL, almacenamiento y aplicación web.",
-    technologies: ["Azure", "Terraform"],
-    documentacionUrl: "/sistema-contable",
-    githubUrl: "https://github.com/danielbanariba/sistema-contable",
-  },
-  {
-    title: "Analyzepy",
-    imageUrl: "project/analizador_lexico.png",
-    description:
-      "Es una herramienta que traduce código de Python a JavaScript, utilizando técnicas avanzadas de parsing y generación de código",
-    technologies: ["Python", "Reflex"],
-    githubUrl: "https://github.com/danielbanariba/analizador-lexico",
-    projectUrl: "https://analyzepy-navy-orca.reflex.run/",
-  },
-  {
-    title: "Resuelve Sistemas de Ecuaciones",
-    imageUrl: "project/sistemas_de_ecuaciones.png",
-    description:
-      "Aplicación web para resolver sistemas de ecuaciones lineales, aplicando métodos algebraicos y ofreciendo una interfaz amigable para los usuarios.",
-    technologies: ["Python", "Reflex"],
-    githubUrl: "https://github.com/danielbanariba/sistemas-de-ecuaciones",
-    projectUrl: "https://resuelvesistema-cyan-wood.reflex.run/",
   },
 ];

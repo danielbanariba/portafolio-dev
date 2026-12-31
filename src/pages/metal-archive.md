@@ -1,74 +1,82 @@
 ---
 layout: "/src/layouts/MarkdownLayout.astro"
-title: Metal Archive - Catalogo de Metal Underground
+title: Metal Archive - Catálogo de Metal Underground
 ---
 
-Catalogo web de 1300+ albums de metal underground vinculado a un canal de YouTube. Sincroniza automaticamente los videos del canal, enriquece los datos con artwork de alta calidad, normaliza generos y paises, y ofrece busqueda, descubrimiento y un reproductor integrado.
+Archivo de más de 800 álbumes y EP de metal underground, de unas 780 bandas y 60 países, sincronizado dos veces por día desde mi canal de YouTube. Es un sitio estático con interfaz de app de música: cualquier portada se reproduce en el momento, con cola, shuffle y repeat, y la música sigue sonando mientras se navega por el sitio. El sync, el build, el deploy y las alertas corren solos en un servidor Linux.
 
-Originalmente construido con Reflex (Python full-stack). **Migrado a Astro SSG** tras un problema de rendimiento de fondo: Reflex renderiza todo via WebSocket, asi que cada pagina bajaba ~1MB de JS + 687KB de CSS y abria un WebSocket para hidratar el estado antes de pintar un solo album. Como el catalogo es contenido estatico (igual para todos, cambia cada 12h), la herramienta correcta era un sitio estatico, no una app con estado en tiempo real.
+Lo empecé con Reflex (Python full-stack) y lo **migré a Astro** por rendimiento. Reflex renderiza todo por WebSocket: cada página bajaba ~1 MB de JS y 687 KB de CSS, y abría un WebSocket para hidratar el estado antes de pintar un solo álbum. El catálogo es contenido estático, igual para todos y cambia dos veces por día, así que la herramienta correcta era un sitio estático, no una app con estado en tiempo real.
 
-## Resultado de la migracion
-
-| Metrica                 | Reflex (antes)                          | Astro (ahora)                |
-| ----------------------- | --------------------------------------- | ---------------------------- |
-| Carga de pagina         | 1MB JS + 687KB CSS + hydration ~967ms   | HTML completo en ~0.2s       |
-| JS en paginas de lectura| ~1MB (socket.io + state engine)         | 0 bytes                      |
-| Contenido               | shell vacio que hidrataba por WebSocket | renderizado en el HTML       |
-| Build catalogo completo | n/a (todo en runtime)                   | 1679 paginas en ~3.5s        |
+| Métrica                  | Reflex (antes)                          | Astro (hoy)                                   |
+| ------------------------ | --------------------------------------- | --------------------------------------------- |
+| Lo que baja cada página  | 1 MB de JS + 687 KB de CSS + WebSocket  | ~14 KB de HTML y ~34 KB de JS (gzip)          |
+| Contenido                | shell vacío que se hidrataba por socket | renderizado en el HTML                        |
+| Páginas                  | todo en runtime                         | HTML estático (~1.150 URLs en el sitemap)     |
 
 ---
 
-## Arquitectura (Astro hibrido)
+## Arquitectura
 
-![Diagrama de arquitectura hibrida](/project/metal-archive/arquitectura.svg)
+![Arquitectura de Metal Archive](/project/metal-archive/arquitectura.svg)
 
----
-
-## Decisiones tecnicas clave
-
-**SSG puro, no ISR.** El catalogo son ~1500 paginas. Un spike midio que generarlas todas tarda ~2.5s, asi que ISR/on-demand solo agregaria complejidad (cache, cold starts) sin beneficio a esta escala. Build completo bajo 5s.
-
-**Build local + `vercel deploy --prebuilt`.** El build necesita `reflex.db`, que vive solo en el host (gitignored). En vez de subir la DB a la nube, el build corre localmente (donde estan los datos) y se publica el output pre-construido a Vercel. Cero infra nueva.
-
-**Theming dinamico en build time.** Cada pagina de album extrae el color dominante de su portada con node-vibrant y lo hornea como variable CSS (`--album-color`) — el fondo "se tine" del color del album sin JS en runtime. Las portadas `.webp` (que node-vibrant/Jimp no decodifica) se procesan con `sharp`; la extraccion respeta rate-limits del CDN con backoff. Resultado: 1298/1298 portadas con color real, cacheadas para builds incrementales.
-
-**Autoplay sin perder el user-gesture.** El reproductor es un island de Preact que controla el IFrame Player de YouTube. El click en una cancion llama `seekTo` + `playVideo` de forma sincronica en el handler (sin round-trip a un backend), preservando el gesto del usuario que exigen las politicas de autoplay del navegador. Auto-avance por timestamp: como cada album es un solo video, el progreso compara contra el inicio de la siguiente pista y avanza el nombre/resaltado al cruzar cada limite.
-
-**Solo lo interactivo lleva JS.** Astro envia 0 JS por defecto. Los unicos islands son el reproductor (en paginas de album) y el buscador (en browse). Todo lo demas — home, facetas, paginas de banda — es HTML estatico puro.
+La base de datos vive solo en el servidor, así que el build corre ahí mismo y publica en Vercel el resultado ya construido (`vercel deploy --prebuilt`), sin subir la base a ningún lado. Los formularios (enviar una banda, contacto) van a una API FastAPI propia que entra por Cloudflare Tunnel, guarda en SQLite y avisa por correo.
 
 ---
 
-## Pipeline de Sincronizacion (sin cambios desde Reflex)
+## Un reproductor que no se corta
 
-Un daemon thread sincroniza el canal de YouTube con la base de datos cada 12 horas:
+El reproductor es un island de Preact sobre el IFrame Player de YouTube y vive en todo el sitio, no en una página:
 
-![Pipeline de sincronización](/project/metal-archive/pipeline-sincronizacion.svg)
+- **Cola desde cualquier lado**: cualquier tarjeta o resultado de búsqueda arranca o se suma a la cola. Los videos que YouTube no deja embeber se saltan solos.
+- **Un solo iframe que nunca se mueve**: la vista "now playing", la hoja en el móvil y el video flotante usan el mismo iframe. Moverlo en el DOM corta la música, así que el iframe queda quieto y lo que cambia es dónde se dibuja.
+- **Cada álbum es un solo video**: la barra de progreso está partida por pistas, y el tema que suena se marca al cruzar el inicio del siguiente.
+- **Autoplay sin perder el gesto del usuario**: el click llama a `seekTo` y `playVideo` en el mismo handler, sin pasar por un backend, porque el navegador solo deja reproducir si el sonido sale de un gesto del usuario.
+- **El color de la portada que suena tiñe el archivo**, con un contraste mínimo garantizado para que el texto se lea sobre cualquier portada.
 
-La autenticacion paso de OAuth (refresh tokens que expiraban cada pocos meses) a una **API Key** que no expira — solo lee datos publicos del canal, asi que OAuth era innecesario.
+---
+
+## Portadas recortadas del video
+
+Las portadas salen de la miniatura de cada video de YouTube, que es 16:9 y trae la portada adentro junto con otros elementos. Un detector propio encuentra y recorta el cuadrado de la portada. Para afinarlo revisé a mano 2.750 recortes, saqué de ahí 12 diseños de miniatura distintos, y los casos que el detector no resuelve llevan una corrección guardada en el repositorio.
+
+---
+
+## Operación sin manos
+
+- **Sync** a las 06:00 y a las 18:00 con un timer de systemd: lee el canal con la YouTube Data API, separa los álbumes y EP de los sencillos, Shorts y lyric videos, normaliza géneros y países, y es incremental, con una pasada completa cada dos días. Si un sync va a borrar más del 5 % del catálogo, se frena en vez de borrar.
+- **Deploy al mergear**: un merge a `main` llega a producción en unos 5 minutos. Reinstala dependencias solo si cambiaron, comparte un lock con el sync para no pisarse, se frena si hay una migración pendiente y manda una sola alerta por falla.
+- **Alertas**: cualquier servicio que falla me manda un correo.
+
+Las alertas existen porque los errores silenciosos me costaron. Durante más de tres semanas el deploy falló sin avisar porque la sesión del CLI de Vercel había vencido. Otra vez, el CLI se actualizó solo en medio de un deploy: el sitio salió bien, pero el proceso viejo se cayó y el deploy figuró como fallido. Hoy cada falla avisa una vez, y el CLI corre en modo CI, donde no se actualiza solo.
+
+---
+
+## Seguridad y SEO
+
+- **Formularios**: límite de envíos, honeypot contra bots, límites por campo y bloqueo de saltos de línea inyectados en los encabezados del correo.
+- **Headers de seguridad** inyectados en el build y verificados en producción.
+- **SEO**: el sitio está en inglés, con canonical, sitemap, robots, JSON-LD, Open Graph y una 404 propia.
 
 ---
 
 ## Funcionalidades
 
-- **Reproductor integrado** con tracklist navegable, now-playing bar, mini-player flotante y estados de carga/error.
-- **Theming por album** — el color de cada portada tine la pagina.
-- **Paginas de banda** (estilo Navidrome) — el nombre de banda es clickeable cuando tiene 2+ trabajos y lleva a su discografia.
-- **Live Recordings** separadas del catalogo oficial (grabaciones personales en vivo), con portada propia.
-- **Busqueda client-side** sobre un indice JSON ligero (sin llamadas al servidor).
-- **Descubrimiento**: Editor's Picks, Hidden Gems, showcases por genero, rotacion por pais, boton "Surprise Me".
-- **Formularios** (submit/promo/newsletter/contact) via FastAPI con notificacion por Gmail SMTP.
+- Interfaz de app de música: barra lateral y panel en escritorio, riel en tablet y barra de pestañas en el móvil.
+- Búsqueda y exploración unificadas sobre un índice JSON, con filtros en la URL y banners de color por género, país y año.
+- Páginas de banda cuando la banda tiene dos trabajos o más.
+- Botón "Surprise me" para un álbum al azar.
+- Accesible: foco visible, zonas de toque de 44 px, funciona desde 320 px de ancho y respeta "reducir movimiento".
 
 ---
 
-## Stack Tecnologico
+## Stack Tecnológico
 
-| Categoria     | Tecnologias                                              |
-| ------------- | ------------------------------------------------------- |
-| Frontend      | Astro 6 (SSG) + islands de Preact + TypeScript          |
-| Estilos       | CSS propio (design system "Xerox Underground")          |
-| Datos (build) | better-sqlite3 sobre SQLite (read-only)                 |
-| Theming       | node-vibrant + sharp (extraccion de color en build)     |
-| Formularios   | FastAPI (host) + Gmail SMTP                              |
-| Sync          | Python daemon (12h) — YouTube Data API v3 (API Key)     |
-| Artwork       | DeathGrind.club API, Metal Archives API, YouTube HD     |
-| Deploy        | Build local + Vercel (`--prebuilt`) + Cloudflare Tunnel |
+| Categoría     | Tecnologías                                                        |
+| ------------- | ------------------------------------------------------------------ |
+| Frontend      | Astro 7 (SSG) + islands de Preact 11 + TypeScript 7, CSS propio    |
+| Datos (build) | better-sqlite3 sobre SQLite (solo lectura), sharp                  |
+| Reproductor   | YouTube IFrame Player API                                          |
+| Sync          | Python, YouTube Data API v3, timers de systemd                     |
+| Formularios   | FastAPI + SQLModel + Alembic, Gmail SMTP                           |
+| Deploy        | Build en el servidor + Vercel (`--prebuilt`), Cloudflare Tunnel    |
+| Calidad       | node:test, pytest, ruff                                            |
