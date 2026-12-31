@@ -24,7 +24,7 @@ Los álbumes salen de cuatro fuentes:
 
 ### Que hace
 
-Scrappea la API de **DeathGrind.club** (una base de datos comunitaria de metal extremo) para descubrir musica underground, filtrarla, descargar los archivos de audio y organizarlos en carpetas listas para el editor de video.
+Scrappea la API de **DeathGrind.club** (una base de datos comunitaria de metal extremo) para descubrir música underground, filtrarla, descargar los archivos de audio y organizarlos en carpetas listas para el editor de video. La extracción la lanzo a mano, y lo que baja queda en la cola de la que el canal elige el próximo álbum.
 
 ### Pipeline de Scraping
 
@@ -32,23 +32,29 @@ Scrappea la API de **DeathGrind.club** (una base de datos comunitaria de metal e
 
 ### Sistema de Filtrado Inteligente
 
-El scraper aplica **6 filtros en cascada** para garantizar que solo se descargue musica underground libre de problemas de copyright, sin gastar creditos de mas:
+El scraper aplica **8 filtros en cascada** para no descargar música ya difundida ni gastar créditos de más:
 
-1. **Filtro de sellos discograficos**: Una lista negra (`lista_sello.txt`) excluye releases de sellos conocidos como Century Media, Nuclear Blast, AFM Records, etc.
+1. **Filtro de sellos discográficos**: una lista negra (`lista_sello.txt`) excluye los releases de sellos grandes.
 
-2. **Filtro de tipo de disco**: El usuario selecciona que tipos procesar (Album, EP, Demo, Split, etc.)
+2. **Filtro de tipo de disco**: elijo qué tipos procesar (Album, EP, Demo, Split, etc.).
 
-3. **Filtro de duplicados**: Compara contra `descargados.txt` para no re-descargar musica ya procesada
+3. **Filtro de duplicados**: lo que figura en `descargados.txt` no se vuelve a descargar.
 
-4. **Filtro de fallidos**: Un release cuyos links ya fallaron queda en `fallidos_bandas.txt` y no se vuelve a pedir, porque su credito ya se gasto.
+4. **Filtro de fallidos**: un release cuyos links fallaron queda en `fallidos_bandas.txt` y se salta durante 30 días, para no gastar otro crédito enseguida.
 
-5. **Filtro de YouTube (el mas innovador)**: Usa Playwright con stealth para buscar cada release en YouTube. Si encuentra un video "full album" facilmente disponible, el release se clasifica como mainstream y se excluye. Solo pasa musica verdaderamente underground/obscura.
+5. **Filtro de YouTube (el más innovador)**: Playwright con stealth busca cada release en YouTube. Si encuentra el álbum o EP completo, lo descarta por conocido. Si la búsqueda falla, el release pasa marcado como «sin verificar».
 
-6. **Filtro de ya publicados**: Antes de pedir los links, compara contra el registro de albumes que ya estan en el canal (`ya_publicados.tsv`, de click-auto-editor).
+6. **Filtro de ya publicados**: antes de pedir los links, compara contra el registro de álbumes del canal (`ya_publicados.tsv`, de click-auto-editor).
+
+7. **Filtro de cola**: salta los álbumes que ya esperan en una carpeta de render.
+
+8. **Lista negra de bandas**: salta las bandas vetadas en click-auto-editor, también al descargar.
 
 ### Creditos de descarga
 
-DeathGrind cobra **1 credito por cada album** del que se piden los links de descarga, y da 1 credito por cada like. Los likes se dan a mano: un script abre en el navegador, uno por uno, los posts de los albumes que ya estan en el canal, espera el like y pasa al siguiente. El script nunca da el like por su cuenta. Si los creditos se acaban, el paso de links se detiene en vez de seguir pidiendo.
+DeathGrind cobra **1 crédito por cada álbum** del que se piden los links de descarga, y da 1 crédito por cada like. Una vez al día, un temporizador de systemd da like a los posts de los álbumes descargados que ya están en el canal: espera entre 45 y 120 segundos entre uno y otro, da como mucho 150 por día y nunca quita uno. Si el sitio responde algo inesperado, se detiene. También se pueden dar a mano con un script que abre los posts en el navegador, uno por uno.
+
+Los links se piden empezando por los posts más nuevos, que siguen vivos más a menudo. Si los créditos se acaban, ese paso se detiene en vez de seguir pidiendo.
 
 ### Tecnologias del Scraper
 
@@ -59,6 +65,7 @@ DeathGrind cobra **1 credito por cada album** del que se piden los links de desc
 | HTTP                    | Requests                                      |
 | Descargas Mega          | megadl (megatools)                            |
 | Extraccion              | unrar, 7z, zipfile, tarfile                   |
+| Tareas programadas      | systemd timer (likes diarios)                 |
 | Deteccion de recursos   | psutil (auto-ajuste de workers segun CPU/RAM) |
 
 ---
@@ -151,7 +158,9 @@ Cuando YouTube detecta contenido con copyright, el sistema automatiza las disput
 | ---------------------- | ---------------------------------------- |
 | Lenguaje               | Python                                   |
 | Scraping               | Playwright, playwright-stealth, Requests |
+| Descargas              | megadl (megatools)                       |
 | Extraccion de archivos | unrar, 7z, zipfile, tarfile              |
+| Automatizacion         | systemd timer                            |
 | Sistema                | psutil (auto-deteccion de recursos)      |
 
 ### Click Auto Editor
