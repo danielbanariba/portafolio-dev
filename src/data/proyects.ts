@@ -33,7 +33,7 @@ export const projects = [
       "Telegram Bot API",
     ],
     documentacionUrl: "/canal-youtube-automatizado",
-    projectUrl: "https://www.youtube.com/@danielbanariba",
+    projectUrl: "https://www.youtube.com/@daniel_banariba",
   },
   {
     title: "Portafolio de Artes Visuales — Quince salas que se abren con la carrera",

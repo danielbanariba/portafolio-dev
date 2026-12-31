@@ -69,7 +69,7 @@ export const site: SiteConfig = {
   profiles: [
     "https://github.com/danielbanariba",
     "https://www.linkedin.com/in/danielbanariba/",
-    "https://www.youtube.com/@danielbanariba",
+    "https://www.youtube.com/@daniel_banariba",
   ],
   // Las otras grafías del apellido que usan LinkedIn y GitHub. Sin esto un motor
   // de búsqueda trata "Daniel Anariba" y "Daniel Banariba" como dos personas.
